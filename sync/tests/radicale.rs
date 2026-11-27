@@ -19,7 +19,7 @@ use mailrs_sync::calendar_copy::CalendarCopy;
 use mailrs_sync::passwords::MemoryPasswords;
 use mailrs_sync::services::CalDav;
 use mailrs_sync::services::finding::RealProbe;
-use mailrs_sync::sign_in::{CalDavSignInError, NewCalDav, caldav_signed_in};
+use mailrs_sync::sign_in::{CalDavSignInError, NewCalDav, caldav_signed_in, dav_signed_in};
 use mailrs_sync::{
     AccountServices, AnyMail, BackendError, CalendarService, EngineConfig, ImapSettings, NoMail,
     SyncEngine, SyncError, connect_caldav,
@@ -55,6 +55,7 @@ fn the_caldav_adapter_reads_and_writes_radicale() {
             return;
         };
         let path = radicale.make_calendar(USER, &password, "work").await;
+        let book = radicale.make_address_book(USER, &password, "people").await;
         let href = format!("{path}standup.ics");
         radicale
             .put(USER, &password, &href, &series("Standup"), "text/calendar")
@@ -188,7 +189,7 @@ fn the_caldav_adapter_reads_and_writes_radicale() {
             user_name: USER.into(),
             password: password.clone(),
         };
-        let account = caldav_signed_in(&RealProbe, &db, Arc::clone(&passwords), new, 7)
+        let account = dav_signed_in(&RealProbe, &db, Arc::clone(&passwords), new, Some(""), 7)
             .await
             .expect("the sign-in");
         let host = mailrs_dav::host_of(&radicale.url()).expect("the server's host");
@@ -217,9 +218,37 @@ fn the_caldav_adapter_reads_and_writes_radicale() {
             .await
             .expect("the services");
         assert!(!services.serves_mail());
+        assert!(services.offers().contacts);
         let (engine, _events) = SyncEngine::new(db.clone(), EngineConfig::default());
         engine.start_account(account.id, services);
-        let copy = CalendarCopy::new(Arc::new(engine), db.clone());
+        let engine = Arc::new(engine);
+        let contacts = mailrs_sync::contacts::ContactBook::new(
+            Arc::clone(&engine),
+            db.clone(),
+            dir.path().join("photos"),
+        );
+        radicale
+            .put(
+                USER,
+                &password,
+                &format!("{book}dana.vcf"),
+                "BEGIN:VCARD\r\nVERSION:3.0\r\nUID:dana\r\nFN:Dana\r\nTEL:123456\r\nEND:VCARD\r\n",
+                "text/vcard",
+            )
+            .await;
+        contacts
+            .refresh(account.id)
+            .await
+            .expect("read the CardDAV address book");
+        let cards = db
+            .read(mailrs_store::address_book::list)
+            .await
+            .expect("stored contacts");
+        assert!(
+            cards.iter().any(|card| card.name.as_deref() == Some("Dana")
+                && card.phone.as_deref() == Some("123456"))
+        );
+        let copy = CalendarCopy::new(engine, db.clone());
         copy.refresh(account.id, mailrs_sync::now_millis())
             .await
             .expect("a first read into the store");

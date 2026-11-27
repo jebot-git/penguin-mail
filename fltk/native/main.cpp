@@ -1480,6 +1480,17 @@ class MailWindow : public dx::GpuWindow {
     auto itls = new Fl_Choice(180, 265, 550, 28, _("IMAP Security"));
     itls->add("TLS|STARTTLS");
     itls->value(0);
+    auto carddav = new Fl_Check_Button(180, 267, 550, 28, _("Also sync CardDAV contacts"));
+    auto carddavUrl = new Fl_Input(180, 320, 550, 28, _("CardDAV URL"));
+    carddavUrl->tooltip(_("Leave blank to use the CalDAV server URL."));
+    carddav->hide();
+    carddavUrl->hide();
+    bind(carddav, [carddav, carddavUrl] {
+      if (carddav->value())
+        carddavUrl->show();
+      else
+        carddavUrl->hide();
+    });
     auto sh = new Fl_Input(180, 320, 410, 28, _("SMTP Server"));
     auto sp = new Fl_Int_Input(610, 320, 120, 28, _("Port"));
     sp->value("465");
@@ -1551,13 +1562,23 @@ class MailWindow : public dx::GpuWindow {
     shared->hide();
 #endif
     bind(kind, [kind, address, username, password, ih, ip, itls, sh, sp, stls,
-                su, pw, info, discover, connect
+                su, pw, info, discover, connect, carddav, carddavUrl
 #ifdef PENGUIN_ENABLE_MISFIN
                 ,
                 import, shared
 #endif
     ] {
       int type = kind->value();
+      if (type == 3) {
+        address->hide();
+        carddav->show();
+        if (carddav->value())
+          carddavUrl->show();
+      } else {
+        address->show();
+        carddav->hide();
+        carddavUrl->hide();
+      }
       copyLabel(ih, type == 1   ? _("POP3 Server")
                      : type >= 2 ? _("Server URL")
                                  : _("IMAP Server"));
@@ -1623,10 +1644,16 @@ class MailWindow : public dx::GpuWindow {
         import->hide(); shared->hide(); discover->show();
       }
 #endif
+      if (type <= 1)
+        discover->show();
+      else
+        discover->hide();
+      if (type == 3)
+        copyLabel(info, _("Enter your DAV server and sign-in details. The password is stored in your desktop keyring."));
       ih->window()->redraw();
     });
     bind(connect, [this, win, kind, address, username, password, ih, ip, itls,
-                   sh, sp, stls, su, pw, info, connect] {
+                   sh, sp, stls, su, pw, info, connect, carddav, carddavUrl] {
 #ifdef PENGUIN_ENABLE_MISFIN
       if (kind->value() == 4) {
         connect->deactivate();
@@ -1659,8 +1686,8 @@ class MailWindow : public dx::GpuWindow {
       }
 #endif
       int incoming = atoi(ip->value()), outgoing = atoi(sp->value());
-      if (incoming < 1 || incoming > 65535 || outgoing < 1 ||
-          outgoing > 65535) {
+      if (kind->value() <= 1 && (incoming < 1 || incoming > 65535 ||
+                                 outgoing < 1 || outgoing > 65535)) {
         copyLabel(info, _("Enter ports between 1 and 65535."));
         return;
       }
@@ -1687,9 +1714,12 @@ class MailWindow : public dx::GpuWindow {
         r["op"] = kind->value() == 2 ? "add-jmap" : "add-caldav";
         r["url"] = ih->value();
         r["bearer"] = itls->value() == 0;
+        if (kind->value() == 3 && carddav->value())
+          r["carddav_url"] = carddavUrl->value();
       }
       connect->deactivate();
-      copyLabel(info, _("Checking the incoming and outgoing servers…"));
+      copyLabel(info, kind->value() == 3 ? _("Checking the DAV server…")
+                                        : _("Checking the incoming and outgoing servers…"));
       engine->request(
           r, [this, win, password, pw, connect, info](const Json &reply) {
             connect->activate();
@@ -1969,8 +1999,11 @@ class MailWindow : public dx::GpuWindow {
     std::string filter = contactSearch->value();
     std::transform(filter.begin(), filter.end(), filter.begin(), ::tolower);
     for (const auto &c : contactItems) {
-      auto label = str(c, "name") + "  <" + str(c, "email") + ">  " +
-                   str(c, "organization");
+      auto email = str(c, "email");
+      auto label = str(c, "name");
+      if (!email.empty())
+        label += "  <" + email + ">";
+      label += "  " + str(c, "phone") + "  " + str(c, "organization");
       auto lower = label;
       std::transform(lower.begin(), lower.end(), lower.begin(), ::tolower);
       if (lower.find(filter) != std::string::npos)
@@ -1980,10 +2013,12 @@ class MailWindow : public dx::GpuWindow {
   void contactDialog() {
     Json eligible = Json::array();
     for (const auto &item : accounts)
-      if (item["account"].value("id", int64_t(0)) > 0)
+      if (item.value("contacts", false))
         eligible.push_back(item);
-    if (eligible.empty())
+    if (eligible.empty()) {
+      fl_message("%s", _("Add an account with an address book first."));
       return;
+    }
     auto win = dialog(600, 240, _("New Contact"));
     auto name = new Fl_Input(130, 25, 445, 28, _("Name"));
     auto email = new Fl_Input(130, 70, 445, 28, _("Email Address"));
@@ -2250,8 +2285,11 @@ public:
     new CommandButton(
         955, 105, 305, 30, _("Write to Selected Contact"), [this] {
           int n = contactsList->value();
-          if (n && contactsList->data(n))
-            composer("new", *static_cast<std::string *>(contactsList->data(n)));
+          if (n && contactsList->data(n)) {
+            const auto &email = *static_cast<std::string *>(contactsList->data(n));
+            if (!email.empty())
+              composer("new", email);
+          }
         });
     contactsList = new Fl_Hold_Browser(15, 155, 1245, 615);
     contactsList->format_char(0);

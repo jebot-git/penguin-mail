@@ -72,6 +72,21 @@ imported demo keys are discarded when the preview closes. Native UI settings liv
 `$XDG_CONFIG_HOME/penguin-mail/fltk.json`. Read requests can run concurrently;
 mutations are serialized. Pipe close shuts down sync and the child process.
 
+## Calendar and contacts from a DAV server
+
+Open **Add Account**, choose **CalDAV**, and enter the HTTPS DAV URL and
+the server username and password. Select **Also sync CardDAV contacts** to
+use the same login for the address book. Leave **CardDAV URL** blank if
+both services share a URL, or enter the server's separate CardDAV URL.
+Use the DAV endpoint advertised by the server that hosts Dome Notes and
+Field Contacts and Calendar. The notes collection itself is not needed.
+
+Penguin Mail checks both selected services before saving the account.
+Passwords go in the desktop keyring. Calendars and contacts appear in
+their respective spaces, and contact email addresses feed recipient
+suggestions. An existing CalDAV account can gain contacts by adding the
+same CalDAV URL and username again with CardDAV selected.
+
 ## Native desktop integration
 
 - Native menu bars collapse while a DomeD universal-menu host and window association

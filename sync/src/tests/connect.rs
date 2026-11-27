@@ -835,6 +835,55 @@ async fn a_calendar_sign_in_keeps_the_account_its_server_and_its_password() {
     }
 }
 
+#[tokio::test]
+async fn a_shared_dav_login_adds_contacts_to_an_existing_calendar_account() {
+    let (db, _dir) = store().await;
+    let passwords = Arc::new(MemoryPasswords::default());
+    let cloud = Cloud::default();
+    let account = caldav_signed_in(&cloud, &db, Arc::clone(&passwords), at(CLOUD, "robin"), 7)
+        .await
+        .unwrap();
+    let upgraded = crate::sign_in::dav_signed_in(
+        &cloud,
+        &db,
+        Arc::clone(&passwords),
+        at(CLOUD, "robin"),
+        Some(""),
+        8,
+    )
+    .await
+    .unwrap();
+    assert_eq!(account.id, upgraded.id);
+    let id = account.id;
+    let found = db.read(move |c| services::load(c, id)).await.unwrap();
+    assert_eq!(found.len(), 2);
+    assert_eq!(found[1].kind, ServiceKind::CardDav);
+    assert_eq!(found[1].url, found[0].url);
+    let connected = crate::connect::connect_caldav(&db, passwords, &upgraded)
+        .await
+        .unwrap();
+    assert!(connected.offers().calendar && connected.offers().contacts);
+    assert!(!connected.serves_mail());
+}
+
+#[tokio::test]
+async fn a_failed_contacts_probe_keeps_no_new_dav_account() {
+    let (db, _dir) = store().await;
+    let passwords = Arc::new(MemoryPasswords::default());
+    let result = crate::sign_in::dav_signed_in(
+        &Cloud::default(),
+        &db,
+        Arc::clone(&passwords),
+        at(CLOUD, "robin"),
+        Some("https://no-dav.example.org/"),
+        7,
+    )
+    .await;
+    assert!(result.is_err());
+    assert!(db.read(accounts::list_accounts).await.unwrap().is_empty());
+    assert_eq!(passwords.load(1).unwrap(), None);
+}
+
 /// What the cloud refuses `new` with, once nothing was kept of it.
 async fn refused_and_kept_nothing(new: NewCalDav) -> BackendError {
     let (db, _dir) = store().await;

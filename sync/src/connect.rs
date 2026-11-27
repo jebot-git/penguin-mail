@@ -18,7 +18,7 @@ use mailrs_store::{Db, accounts};
 
 use crate::config::Config;
 use crate::passwords::{PasswordError, PasswordStore, Secrets};
-use crate::services::{Beside, FoundServer};
+use crate::services::{AnyContacts, Beside, CardDav, FoundServer};
 use crate::sign_in::account_client;
 use crate::sign_in::own_client::{self, OwnClient, OwnClientError};
 use crate::{
@@ -618,7 +618,7 @@ pub(crate) async fn connect_caldav_within<P: PasswordStore + 'static>(
     )
     .await?;
     let server = found
-        .into_iter()
+        .iter()
         .find(|f| f.kind == ServiceKind::CalDav && f.confirmed);
     let password = read_secret(passwords, id, wait).await?;
     let (Some(server), Some(password)) = (server, password) else {
@@ -629,10 +629,23 @@ pub(crate) async fn connect_caldav_within<P: PasswordStore + 'static>(
     let client = DavClient::new(
         &server.url,
         DavKind::Calendar,
-        DavLogin::new(&server.user_name, password),
+        DavLogin::new(&server.user_name, &password),
     )
     .map_err(|err| BackendError::Refused(err.to_string()))?;
-    Ok(AccountServices::calendar_only(client))
+    let mut account = AccountServices::calendar_only(client);
+    if let Some(contacts) = found
+        .iter()
+        .find(|f| f.kind == ServiceKind::CardDav && f.confirmed)
+    {
+        let client = DavClient::new(
+            &contacts.url,
+            DavKind::AddressBook,
+            DavLogin::new(&contacts.user_name, password),
+        )
+        .map_err(|err| BackendError::Refused(err.to_string()))?;
+        account = account.with_contacts(AnyContacts::Dav(CardDav::new(Arc::new(client.into()))));
+    }
+    Ok(account)
 }
 
 /// This run's OAuth sessions, one per JMAP account, so a restart of the

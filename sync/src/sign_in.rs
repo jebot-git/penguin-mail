@@ -557,6 +557,19 @@ pub async fn caldav_signed_in<S: ServiceProbe, P: PasswordStore + 'static>(
     new: NewCalDav,
     now: EpochMillis,
 ) -> Result<Account, CalDavSignInError> {
+    dav_signed_in(probe, db, passwords, new, None, now).await
+}
+
+/// Adds calendar and optional contacts services using one explicitly entered login.
+/// A blank contacts address uses the calendar context, including DAV discovery.
+pub async fn dav_signed_in<S: ServiceProbe, P: PasswordStore + 'static>(
+    probe: &S,
+    db: &Db,
+    passwords: Arc<P>,
+    new: NewCalDav,
+    contacts_url: Option<&str>,
+    now: EpochMillis,
+) -> Result<Account, CalDavSignInError> {
     let _turn = SIGNING_IN.lock().await;
     let url = finding::https_url(&new.url).ok_or(CalDavSignInError::NotHttps)?;
     let name = calendar_account_name(&url, &new.user_name).ok_or_else(|| {
@@ -565,23 +578,46 @@ pub async fn caldav_signed_in<S: ServiceProbe, P: PasswordStore + 'static>(
         ))
     })?;
     let user_name = new.user_name.trim();
+    let contacts_url = contacts_url
+        .map(|address| {
+            if address.trim().is_empty() {
+                Ok(url.clone())
+            } else {
+                finding::https_url(address).ok_or(CalDavSignInError::NotHttps)
+            }
+        })
+        .transpose()?;
     let lookup = name.clone();
     let held = db
         .read(move |c| accounts::account_by_email(c, &lookup))
         .await?;
-    if let Some(held) = held {
+    if let Some(held) = &held {
         let kept = kept_server(db, held.id).await?;
-        if let Some(refused) = add_refused(&held, kept.as_ref(), &url, user_name) {
+        if let Some(refused) = add_refused(held, kept.as_ref(), &url, user_name) {
             return Err(refused);
         }
-        let server =
-            finding::typed(probe, ServiceKind::CalDav, url, user_name, &new.password).await?;
-        return keep_again(db, passwords, held, server, new.password).await;
+        let id = held.id;
+        let requested = contacts_url.clone();
+        db.read(move |c| check_contacts_login(c, id, requested.as_deref()))
+            .await??;
     }
     let server = finding::typed(probe, ServiceKind::CalDav, url, user_name, &new.password).await?;
+    let contacts = match contacts_url {
+        Some(url) => {
+            Some(finding::typed(probe, ServiceKind::CardDav, url, user_name, &new.password).await?)
+        }
+        None => None,
+    };
+    if let Some(held) = held {
+        return keep_again(db, passwords, held, server, contacts, new.password).await;
+    }
     enum Added {
         New(AccountId),
-        Found(Account, services::FoundService),
+        Found(
+            Account,
+            services::FoundService,
+            Option<services::FoundService>,
+        ),
         Refused(CalDavSignInError),
     }
     // Until the keyring has the password, the account this adds is not
@@ -591,6 +627,9 @@ pub async fn caldav_signed_in<S: ServiceProbe, P: PasswordStore + 'static>(
         .write(move |c| {
             if let Some(id) = accounts::insert_caldav_account(c, &name, now)? {
                 services::save(c, id, &server)?;
+                if let Some(contacts) = &contacts {
+                    services::save(c, id, contacts)?;
+                }
                 return Ok(Added::New(id));
             }
             // An account took the name while the server was asked. It is
@@ -603,17 +642,17 @@ pub async fn caldav_signed_in<S: ServiceProbe, P: PasswordStore + 'static>(
             Ok(
                 match add_refused(&held, kept.as_ref(), &server.url, &server.user_name) {
                     Some(refused) => Added::Refused(refused),
-                    None => Added::Found(held, server),
+                    None => Added::Found(held, server, contacts),
                 },
             )
         })
         .await?;
     let id = match added {
         Added::New(id) => id,
-        Added::Found(held, server) => {
+        Added::Found(held, server, contacts) => {
             // `keep_again` takes its own turn, and reads the account again.
             drop(turn);
-            return keep_again(db, passwords, held, server, new.password).await;
+            return keep_again(db, passwords, held, server, contacts, new.password).await;
         }
         Added::Refused(refused) => return Err(refused),
     };
@@ -661,7 +700,29 @@ pub async fn caldav_signed_in_again<S: ServiceProbe, P: PasswordStore + 'static>
         });
     }
     let server = finding::typed(probe, ServiceKind::CalDav, url, user_name, &password).await?;
-    keep_again(db, passwords, held, server, password).await
+    keep_again(db, passwords, held, server, None, password).await
+}
+
+// Keep cached contact handles tied to the login that created them.
+fn check_contacts_login(
+    c: &rusqlite::Connection,
+    id: AccountId,
+    requested: Option<&str>,
+) -> Result<Result<(), CalDavSignInError>, StoreError> {
+    if let Some(url) = requested {
+        let kept = services::load(c, id)?
+            .into_iter()
+            .find(|service| service.kind == ServiceKind::CardDav);
+        if let Some(kept) = kept.filter(|kept| !mailrs_dav::same_address(&kept.url, url)) {
+            return Ok(Err(CalDavSignInError::Server(SyncError::Backend(
+                BackendError::Refused(fill(
+                    &gettext("This account already uses the contacts server at {address}."),
+                    &[("address", &kept.url)],
+                )),
+            ))));
+        }
+    }
+    Ok(Ok(()))
 }
 
 /// Keeps the password and the server of a login the server just took
@@ -677,12 +738,20 @@ async fn keep_again<P: PasswordStore + 'static>(
     passwords: Arc<P>,
     held: Account,
     server: services::FoundService,
+    contacts: Option<services::FoundService>,
     password: String,
 ) -> Result<Account, CalDavSignInError> {
     let id = held.id;
     let _turn = SECRETS.lock().await;
     let (before, kept) = (held.clone(), server.clone());
-    db.read(move |c| still_its(c, &before, &kept)).await??;
+    let requested = contacts.as_ref().map(|service| service.url.clone());
+    db.read(move |c| {
+        if let Err(refused) = check_contacts_login(c, id, requested.as_deref())? {
+            return Ok(Err(refused));
+        }
+        still_its(c, &before, &kept)
+    })
+    .await??;
     save_passwords(passwords, id, password, None).await?;
     db.write(move |c| {
         let now = match still_its(c, &held, &server)? {
@@ -690,6 +759,9 @@ async fn keep_again<P: PasswordStore + 'static>(
             Err(refused) => return Ok(Err(refused)),
         };
         services::save(c, id, &server)?;
+        if let Some(contacts) = &contacts {
+            services::save(c, id, contacts)?;
+        }
         // Signing in again is what ends Needs Sign-In; the calendar copy
         // says the account works once it reads.
         if now.state == AccountState::NeedsReauth {

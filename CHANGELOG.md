@@ -9,6 +9,8 @@ the [releases page](https://github.com/c9dev/penguin-mail/releases).
 
 ### New
 
+- Sync CalDAV calendars and CardDAV contacts from one server login in the native app.
+
 - Open Misfin address links in the native composer with a configured Misfin identity.
 
 - Import shared Misfin identities created in Servo Dome or Dome Identities from the native Add Account dialog.

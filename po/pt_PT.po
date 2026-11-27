@@ -11587,11 +11587,11 @@ msgstr "Está marcada"
 msgid "Demo mode cannot change real accounts"
 msgstr "O modo de demonstração não pode alterar contas reais"
 
-#: fltk/engine/src/accounts.rs:116
+#: fltk/engine/src/accounts.rs:117
 msgid "Account not found"
 msgstr "Conta não encontrada"
 
-#: fltk/engine/src/accounts.rs:122
+#: fltk/engine/src/accounts.rs:123
 msgid "Unknown account request"
 msgstr "Pedido de conta desconhecido"
 
@@ -11660,64 +11660,64 @@ msgstr "Esta ação não está disponível para Misfin"
 msgid "Choose a Misfin account to send a Misfin message"
 msgstr "Escolha uma conta Misfin para enviar uma mensagem Misfin"
 
-#: fltk/engine/src/main.rs:395
+#: fltk/engine/src/main.rs:396
 msgid "Queued message not found"
 msgstr "Mensagem em espera não encontrada"
 
-#: fltk/engine/src/main.rs:424
+#: fltk/engine/src/main.rs:425
 msgid "This message is not cached. Reconnect the account to download it."
 msgstr ""
 "Esta mensagem não está guardada. Volte a ligar a conta para a transferir."
 
-#: fltk/engine/src/main.rs:433
+#: fltk/engine/src/main.rs:434
 msgid "Reconnect the account to read the original protected message."
 msgstr "Volte a ligar a conta para ler a mensagem protegida original."
 
-#: fltk/engine/src/main.rs:442
+#: fltk/engine/src/main.rs:443
 msgid "OpenPGP could not open this message"
 msgstr "O OpenPGP não conseguiu abrir esta mensagem"
 
-#: fltk/engine/src/main.rs:464
+#: fltk/engine/src/main.rs:465
 msgid "Targets required"
 msgstr "É necessário selecionar mensagens"
 
-#: fltk/engine/src/main.rs:474
+#: fltk/engine/src/main.rs:475
 msgid "Time required"
 msgstr "É necessária uma hora"
 
-#: fltk/engine/src/main.rs:526
+#: fltk/engine/src/main.rs:527
 msgid "This message is no longer a draft"
 msgstr "Esta mensagem já não é um rascunho"
 
-#: fltk/engine/src/main.rs:530
+#: fltk/engine/src/main.rs:531
 msgid "Unreadable draft"
 msgstr "Não é possível ler o rascunho"
 
-#: fltk/engine/src/main.rs:581 fltk/engine/src/main.rs:593
+#: fltk/engine/src/main.rs:582 fltk/engine/src/main.rs:594
 msgid "Queued message required"
 msgstr "É necessária uma mensagem em espera"
 
-#: fltk/engine/src/main.rs:636 fltk/engine/src/main.rs:670
+#: fltk/engine/src/main.rs:637 fltk/engine/src/main.rs:671
 msgid "Demo mode cannot add real accounts"
 msgstr "O modo de demonstração não pode adicionar contas reais"
 
-#: fltk/engine/src/main.rs:641
+#: fltk/engine/src/main.rs:642
 msgid "Unknown provider"
 msgstr "Fornecedor desconhecido"
 
-#: fltk/engine/src/main.rs:664
+#: fltk/engine/src/main.rs:665
 msgid "Sign-in timed out"
 msgstr "O início de sessão excedeu o tempo limite"
 
-#: fltk/engine/src/main.rs:674
+#: fltk/engine/src/main.rs:675
 msgid "Invalid email address"
 msgstr "Endereço de correio eletrónico inválido"
 
-#: fltk/engine/src/main.rs:766
+#: fltk/engine/src/main.rs:767
 msgid "Enter a title and an end after the start"
 msgstr "Introduza um título e um fim posterior ao início"
 
-#: fltk/engine/src/main.rs:814 fltk/engine/src/notifications.rs:161
+#: fltk/engine/src/main.rs:823 fltk/engine/src/notifications.rs:161
 #: fltk/engine/src/notifications.rs:164
 msgid "Unknown request"
 msgstr "Pedido desconhecido"
@@ -11855,7 +11855,7 @@ msgstr "Mensagem S/MIME. Exporte o original para inspecionar a sua proteção."
 msgid "Conversation loaded"
 msgstr "Conversa carregada"
 
-#: fltk/native/main.cpp:919 fltk/native/main.cpp:2209
+#: fltk/native/main.cpp:919 fltk/native/main.cpp:2244
 msgid "Save Attachment"
 msgstr "Guardar anexo"
 
@@ -11895,7 +11895,7 @@ msgstr "Adicione uma conta Misfin antes de abrir este endereço."
 msgid "Add an account before composing mail."
 msgstr "Adicione uma conta antes de escrever uma mensagem."
 
-#: fltk/native/main.cpp:1084 fltk/native/main.cpp:2515
+#: fltk/native/main.cpp:1084 fltk/native/main.cpp:2553
 msgid "Compose Message"
 msgstr "Escrever mensagem"
 
@@ -11987,24 +11987,24 @@ msgstr "Ficheiro/Enviar"
 msgid "File/Close"
 msgstr "Ficheiro/Fechar"
 
-#: fltk/native/main.cpp:1381 fltk/native/main.cpp:2075
-#: fltk/native/main.cpp:2280
+#: fltk/native/main.cpp:1381 fltk/native/main.cpp:2110
+#: fltk/native/main.cpp:2318
 msgid "Edit/Undo"
 msgstr "Editar/Desfazer"
 
-#: fltk/native/main.cpp:1382 fltk/native/main.cpp:2281 fltk/native/misfin.h:118
+#: fltk/native/main.cpp:1382 fltk/native/main.cpp:2319 fltk/native/misfin.h:118
 msgid "Edit/Cut"
 msgstr "Editar/Cortar"
 
-#: fltk/native/main.cpp:1383 fltk/native/main.cpp:2282 fltk/native/misfin.h:119
+#: fltk/native/main.cpp:1383 fltk/native/main.cpp:2320 fltk/native/misfin.h:119
 msgid "Edit/Copy"
 msgstr "Editar/Copiar"
 
-#: fltk/native/main.cpp:1384 fltk/native/main.cpp:2283 fltk/native/misfin.h:120
+#: fltk/native/main.cpp:1384 fltk/native/main.cpp:2321 fltk/native/misfin.h:120
 msgid "Edit/Paste"
 msgstr "Editar/Colar"
 
-#: fltk/native/main.cpp:1385 fltk/native/main.cpp:2284 fltk/native/misfin.h:121
+#: fltk/native/main.cpp:1385 fltk/native/main.cpp:2322 fltk/native/misfin.h:121
 msgid "Edit/Select All"
 msgstr "Editar/Selecionar tudo"
 
@@ -12073,7 +12073,7 @@ msgstr "Microsoft…"
 msgid "Account Type"
 msgstr "Tipo de conta"
 
-#: fltk/native/main.cpp:1477 fltk/native/main.cpp:1563
+#: fltk/native/main.cpp:1477 fltk/native/main.cpp:1584
 msgid "IMAP Server"
 msgstr "Servidor IMAP"
 
@@ -12082,22 +12082,34 @@ msgid "IMAP Security"
 msgstr "Segurança IMAP"
 
 #: fltk/native/main.cpp:1483
+msgid "Also sync CardDAV contacts"
+msgstr "Sincronizar também os contactos CardDAV"
+
+#: fltk/native/main.cpp:1484
+msgid "CardDAV URL"
+msgstr "URL de CardDAV"
+
+#: fltk/native/main.cpp:1485
+msgid "Leave blank to use the CalDAV server URL."
+msgstr "Deixe em branco para usar o URL do servidor CalDAV."
+
+#: fltk/native/main.cpp:1494
 msgid "SMTP Server"
 msgstr "Servidor SMTP"
 
-#: fltk/native/main.cpp:1486
+#: fltk/native/main.cpp:1497
 msgid "SMTP Security"
 msgstr "Segurança SMTP"
 
-#: fltk/native/main.cpp:1489
+#: fltk/native/main.cpp:1500
 msgid "SMTP User Name"
 msgstr "Nome de utilizador SMTP"
 
-#: fltk/native/main.cpp:1490
+#: fltk/native/main.cpp:1501
 msgid "SMTP Password"
 msgstr "Palavra-passe SMTP"
 
-#: fltk/native/main.cpp:1493 fltk/native/main.cpp:1616
+#: fltk/native/main.cpp:1504 fltk/native/main.cpp:1637
 msgid ""
 "Leave user names and the SMTP password empty to use the incoming account's "
 "details. Passwords are stored in your desktop keyring."
@@ -12106,70 +12118,70 @@ msgstr ""
 "dados da conta de entrada. As palavras-passe são guardadas no porta-chaves "
 "do ambiente de trabalho."
 
-#: fltk/native/main.cpp:1497
+#: fltk/native/main.cpp:1508
 msgid "Find Servers"
 msgstr "Procurar servidores"
 
-#: fltk/native/main.cpp:1504
+#: fltk/native/main.cpp:1515
 msgid "No servers found. Enter the server details manually."
 msgstr ""
 "Não foram encontrados servidores. Introduza os dados dos servidores "
 "manualmente."
 
-#: fltk/native/main.cpp:1509
+#: fltk/native/main.cpp:1520
 msgid "Use Servers"
 msgstr "Usar servidores"
 
-#: fltk/native/main.cpp:1510
+#: fltk/native/main.cpp:1521
 msgid "These servers were discovered outside your email domain. Use them?"
 msgstr ""
 "Estes servidores foram encontrados fora do domínio do seu endereço. Usá-los?"
 
-#: fltk/native/main.cpp:1530
+#: fltk/native/main.cpp:1541
 msgid "Import Misfin Identity…"
 msgstr "Importar identidade Misfin…"
 
-#: fltk/native/main.cpp:1533
+#: fltk/native/main.cpp:1544
 msgid "Misfin Identity Certificate (PEM)"
 msgstr "Certificado de identidade Misfin (PEM)"
 
-#: fltk/native/main.cpp:1537
+#: fltk/native/main.cpp:1548
 msgid "Misfin Private Key (PEM)"
 msgstr "Chave privada Misfin (PEM)"
 
-#: fltk/native/main.cpp:1549
+#: fltk/native/main.cpp:1560
 msgid "Shared Identity…"
 msgstr "Identidade partilhada…"
 
-#: fltk/native/main.cpp:1561
+#: fltk/native/main.cpp:1582
 msgid "POP3 Server"
 msgstr "Servidor POP3"
 
-#: fltk/native/main.cpp:1562
+#: fltk/native/main.cpp:1583
 msgid "Server URL"
 msgstr "URL do servidor"
 
-#: fltk/native/main.cpp:1578
+#: fltk/native/main.cpp:1599
 msgid "Authentication"
 msgstr "Autenticação"
 
-#: fltk/native/main.cpp:1594
+#: fltk/native/main.cpp:1615
 msgid "Misfin Address"
 msgstr "Endereço Misfin"
 
-#: fltk/native/main.cpp:1595
+#: fltk/native/main.cpp:1616
 msgid "Identity Name"
 msgstr "Nome da identidade"
 
-#: fltk/native/main.cpp:1597 fltk/native/misfin.h:69
+#: fltk/native/main.cpp:1618 fltk/native/misfin.h:69
 msgid "Gemini Mailbox URL"
 msgstr "URL Gemini da caixa de correio"
 
-#: fltk/native/main.cpp:1606
+#: fltk/native/main.cpp:1627
 msgid "Create Identity"
 msgstr "Criar identidade"
 
-#: fltk/native/main.cpp:1610
+#: fltk/native/main.cpp:1631
 msgid ""
 "Misfin(C): one recipient, plain Gemtext, up to 16384 UTF-8 bytes. No "
 "attachments, Cc/Bcc, drafts, scheduled sending or OpenPGP. Receive through "
@@ -12183,15 +12195,25 @@ msgstr ""
 "certificado válido por cinco anos ou importe uma identidade existente; é "
 "necessário registar a identidade junto do fornecedor."
 
-#: fltk/native/main.cpp:1664
+#: fltk/native/main.cpp:1652
+msgid ""
+"Enter your DAV server and sign-in details. The password is stored in your "
+"desktop keyring."
+msgstr "Introduza o servidor DAV e os dados de acesso. A palavra-passe é guardada no porta-chaves do ambiente de trabalho."
+
+#: fltk/native/main.cpp:1691
 msgid "Enter ports between 1 and 65535."
 msgstr "Introduza portas entre 1 e 65535."
 
-#: fltk/native/main.cpp:1692
+#: fltk/native/main.cpp:1721
+msgid "Checking the DAV server…"
+msgstr "A verificar o servidor DAV…"
+
+#: fltk/native/main.cpp:1722
 msgid "Checking the incoming and outgoing servers…"
 msgstr "A verificar os servidores de entrada e de saída…"
 
-#: fltk/native/main.cpp:1711
+#: fltk/native/main.cpp:1741
 msgid ""
 "Demo mode uses a temporary GnuPG keyring. Imported keys are discarded when "
 "the preview closes."
@@ -12199,7 +12221,7 @@ msgstr ""
 "O modo de demonstração utiliza um chaveiro GnuPG temporário. As chaves "
 "importadas são eliminadas ao fechar a pré-visualização."
 
-#: fltk/native/main.cpp:1712
+#: fltk/native/main.cpp:1742
 msgid ""
 "OpenPGP uses your GnuPG keyring and pinentry. Import a public or secret key "
 "file, or manage keys with your usual GnuPG tools. Keys are never fetched "
@@ -12209,71 +12231,71 @@ msgstr ""
 "chave pública ou secreta, ou faça a gestão das chaves com as suas "
 "ferramentas GnuPG habituais. As chaves nunca são obtidas automaticamente."
 
-#: fltk/native/main.cpp:1714
+#: fltk/native/main.cpp:1744
 msgid "Addresses"
 msgstr "Endereços"
 
-#: fltk/native/main.cpp:1730
+#: fltk/native/main.cpp:1760
 msgid "No encryption key"
 msgstr "Sem chave de cifra"
 
-#: fltk/native/main.cpp:1737
+#: fltk/native/main.cpp:1767
 msgid "Check Local Keys"
 msgstr "Verificar chaves locais"
 
-#: fltk/native/main.cpp:1738
+#: fltk/native/main.cpp:1768
 msgid "Import Key File…"
 msgstr "Importar ficheiro de chaves…"
 
-#: fltk/native/main.cpp:1740
+#: fltk/native/main.cpp:1770
 msgid "Import OpenPGP Key"
 msgstr "Importar chave OpenPGP"
 
-#: fltk/native/main.cpp:1743 fltk/native/misfin.h:164
+#: fltk/native/main.cpp:1773 fltk/native/misfin.h:164
 msgid "Import"
 msgstr "Importar"
 
-#: fltk/native/main.cpp:1744
+#: fltk/native/main.cpp:1774
 msgid "Import this file into your GnuPG keyring?"
 msgstr "Importar este ficheiro para o seu chaveiro GnuPG?"
 
-#: fltk/native/main.cpp:1745
+#: fltk/native/main.cpp:1775
 msgid "Importing key…"
 msgstr "A importar chave…"
 
-#: fltk/native/main.cpp:1748
+#: fltk/native/main.cpp:1778
 msgid "Imported keys:"
 msgstr "Chaves importadas:"
 
-#: fltk/native/main.cpp:1758
+#: fltk/native/main.cpp:1788
 msgid "GnuPG version:"
 msgstr "Versão do GnuPG:"
 
-#: fltk/native/main.cpp:1764
+#: fltk/native/main.cpp:1794
 msgid "Start Penguin Mail at login"
 msgstr "Iniciar o Penguin Mail ao entrar na sessão"
 
-#: fltk/native/main.cpp:1768
+#: fltk/native/main.cpp:1798
 msgid "Keep syncing in the tray when the window closes"
 msgstr "Continuar a sincronizar na área de notificação quando a janela fechar"
 
-#: fltk/native/main.cpp:1771
+#: fltk/native/main.cpp:1801
 msgid "Show new mail notifications"
 msgstr "Mostrar notificações de correio novo"
 
-#: fltk/native/main.cpp:1776
+#: fltk/native/main.cpp:1806
 msgid "Group messages into conversations"
 msgstr "Agrupar mensagens em conversas"
 
-#: fltk/native/main.cpp:1779
+#: fltk/native/main.cpp:1809
 msgid "Sync Interval (seconds)"
 msgstr "Intervalo de sincronização (segundos)"
 
-#: fltk/native/main.cpp:1782
+#: fltk/native/main.cpp:1812
 msgid "Local Mail Window (days)"
 msgstr "Período de correio local (dias)"
 
-#: fltk/native/main.cpp:1786
+#: fltk/native/main.cpp:1816
 msgid ""
 "Colors, accent, font and bitmap strike follow DomeD. Sync interval and mail "
 "window changes apply after restart."
@@ -12281,31 +12303,31 @@ msgstr ""
 "As cores, o realce e o tipo e tamanho de letra seguem o DomeD. As alterações "
 "ao intervalo e ao período de correio são aplicadas após reiniciar."
 
-#: fltk/native/main.cpp:1794
+#: fltk/native/main.cpp:1824
 msgid "Could not update login startup"
 msgstr "Não foi possível atualizar o arranque ao entrar na sessão"
 
-#: fltk/native/main.cpp:1838
+#: fltk/native/main.cpp:1868
 msgid "Calendar loaded"
 msgstr "Calendário carregado"
 
-#: fltk/native/main.cpp:1887
+#: fltk/native/main.cpp:1917
 msgid "No writable calendar is available."
 msgstr "Não está disponível nenhum calendário que possa alterar."
 
-#: fltk/native/main.cpp:1892
+#: fltk/native/main.cpp:1922
 msgid "Start"
 msgstr "Início"
 
-#: fltk/native/main.cpp:1893
+#: fltk/native/main.cpp:1923
 msgid "End"
 msgstr "Fim"
 
-#: fltk/native/main.cpp:1894
+#: fltk/native/main.cpp:1924
 msgid "Location"
 msgstr "Local"
 
-#: fltk/native/main.cpp:1898
+#: fltk/native/main.cpp:1928
 msgid ""
 "Enter local dates as YYYY-MM-DD HH:MM. Changes are sent to the calendar "
 "provider."
@@ -12313,185 +12335,189 @@ msgstr ""
 "Introduza datas locais no formato AAAA-MM-DD HH:MM. As alterações são "
 "enviadas ao fornecedor do calendário."
 
-#: fltk/native/main.cpp:1919
+#: fltk/native/main.cpp:1949
 msgid "Save Event"
 msgstr "Guardar evento"
 
-#: fltk/native/main.cpp:1925
+#: fltk/native/main.cpp:1955
 msgid "Enter a title and a valid start and end time."
 msgstr "Introduza um título e horas de início e fim válidas."
 
-#: fltk/native/main.cpp:1950 fltk/native/main.cpp:2240
+#: fltk/native/main.cpp:1980 fltk/native/main.cpp:2275
 msgid "Delete Event"
 msgstr "Eliminar evento"
 
-#: fltk/native/main.cpp:1951
+#: fltk/native/main.cpp:1981
 msgid "Delete this event and notify its guests?"
 msgstr "Eliminar este evento e notificar os convidados?"
 
-#: fltk/native/main.cpp:1962
+#: fltk/native/main.cpp:1992
 msgid "Contacts loaded"
 msgstr "Contactos carregados"
 
-#: fltk/native/main.cpp:1987 fltk/native/main.cpp:2248
+#: fltk/native/main.cpp:2019
+msgid "Add an account with an address book first."
+msgstr "Adicione primeiro uma conta com um livro de endereços."
+
+#: fltk/native/main.cpp:2022 fltk/native/main.cpp:2283
 msgid "New Contact"
 msgstr "Novo contacto"
 
-#: fltk/native/main.cpp:1995
+#: fltk/native/main.cpp:2030
 msgid "Save Contact"
 msgstr "Guardar contacto"
 
-#: fltk/native/main.cpp:2040 fltk/native/main.cpp:2313
+#: fltk/native/main.cpp:2075 fltk/native/main.cpp:2351
 msgid "Message/Forward"
 msgstr "Mensagem/Reencaminhar"
 
-#: fltk/native/main.cpp:2040 fltk/native/main.cpp:2309
+#: fltk/native/main.cpp:2075 fltk/native/main.cpp:2347
 msgid "Message/Reply"
 msgstr "Mensagem/Responder"
 
-#: fltk/native/main.cpp:2040 fltk/native/main.cpp:2065
-#: fltk/native/main.cpp:2311
+#: fltk/native/main.cpp:2075 fltk/native/main.cpp:2100
+#: fltk/native/main.cpp:2349
 msgid "Message/Reply All"
 msgstr "Mensagem/Responder a todos"
 
-#: fltk/native/main.cpp:2041 fltk/native/main.cpp:2065
-#: fltk/native/main.cpp:2315
+#: fltk/native/main.cpp:2076 fltk/native/main.cpp:2100
+#: fltk/native/main.cpp:2353
 msgid "Message/Archive"
 msgstr "Mensagem/Arquivar"
 
-#: fltk/native/main.cpp:2041 fltk/native/main.cpp:2066
-#: fltk/native/main.cpp:2317
+#: fltk/native/main.cpp:2076 fltk/native/main.cpp:2101
+#: fltk/native/main.cpp:2355
 msgid "Message/Move to Trash"
 msgstr "Mensagem/Mover para o lixo"
 
-#: fltk/native/main.cpp:2042 fltk/native/main.cpp:2067
-#: fltk/native/main.cpp:2323
+#: fltk/native/main.cpp:2077 fltk/native/main.cpp:2102
+#: fltk/native/main.cpp:2361
 msgid "Message/Flag"
 msgstr "Mensagem/Assinalar"
 
-#: fltk/native/main.cpp:2042 fltk/native/main.cpp:2066
-#: fltk/native/main.cpp:2319
+#: fltk/native/main.cpp:2077 fltk/native/main.cpp:2101
+#: fltk/native/main.cpp:2357
 msgid "Message/Mark Read"
 msgstr "Mensagem/Marcar como lido"
 
-#: fltk/native/main.cpp:2042 fltk/native/main.cpp:2067
-#: fltk/native/main.cpp:2321
+#: fltk/native/main.cpp:2077 fltk/native/main.cpp:2102
+#: fltk/native/main.cpp:2359
 msgid "Message/Mark Unread"
 msgstr "Mensagem/Marcar como não lido"
 
-#: fltk/native/main.cpp:2043 fltk/native/main.cpp:2068
-#: fltk/native/main.cpp:2325
+#: fltk/native/main.cpp:2078 fltk/native/main.cpp:2103
+#: fltk/native/main.cpp:2363
 msgid "Message/Label…"
 msgstr "Mensagem/Etiqueta…"
 
-#: fltk/native/main.cpp:2043 fltk/native/main.cpp:2068
-#: fltk/native/main.cpp:2326
+#: fltk/native/main.cpp:2078 fltk/native/main.cpp:2103
+#: fltk/native/main.cpp:2364
 msgid "Message/Remind Me…"
 msgstr "Mensagem/Lembrar-me…"
 
-#: fltk/native/main.cpp:2043 fltk/native/main.cpp:2067
-#: fltk/native/main.cpp:2324
+#: fltk/native/main.cpp:2078 fltk/native/main.cpp:2102
+#: fltk/native/main.cpp:2362
 msgid "Message/Unflag"
 msgstr "Mensagem/Retirar sinalizador"
 
-#: fltk/native/main.cpp:2044 fltk/native/main.cpp:2069
-#: fltk/native/main.cpp:2271
+#: fltk/native/main.cpp:2079 fltk/native/main.cpp:2104
+#: fltk/native/main.cpp:2309
 msgid "File/Export Conversation…"
 msgstr "Ficheiro/Exportar conversa…"
 
-#: fltk/native/main.cpp:2072 fltk/native/main.cpp:2304
+#: fltk/native/main.cpp:2107 fltk/native/main.cpp:2342
 msgid "Message/Edit Draft"
 msgstr "Mensagem/Editar rascunho"
 
-#: fltk/native/main.cpp:2072 fltk/native/main.cpp:2305
+#: fltk/native/main.cpp:2107 fltk/native/main.cpp:2343
 msgid "Message/Send Queued Message Now"
 msgstr "Mensagem/Enviar mensagem em espera agora"
 
-#: fltk/native/main.cpp:2073 fltk/native/main.cpp:2273
+#: fltk/native/main.cpp:2108 fltk/native/main.cpp:2311
 msgid "File/OpenPGP Keys…"
 msgstr "Ficheiro/Chaves OpenPGP…"
 
-#: fltk/native/main.cpp:2073 fltk/native/main.cpp:2307
+#: fltk/native/main.cpp:2108 fltk/native/main.cpp:2345
 msgid "Message/Delete Queued Message"
 msgstr "Mensagem/Eliminar mensagem em espera"
 
-#: fltk/native/main.cpp:2076 fltk/native/main.cpp:2268
+#: fltk/native/main.cpp:2111 fltk/native/main.cpp:2306
 msgid "File/Account Settings…"
 msgstr "Ficheiro/Definições da conta…"
 
-#: fltk/native/main.cpp:2077 fltk/native/main.cpp:2288
+#: fltk/native/main.cpp:2112 fltk/native/main.cpp:2326
 msgid "View/Calendar"
 msgstr "Ver/Calendário"
 
-#: fltk/native/main.cpp:2078 fltk/native/main.cpp:2290
+#: fltk/native/main.cpp:2113 fltk/native/main.cpp:2328
 msgid "View/Contacts"
 msgstr "Ver/Contactos"
 
-#: fltk/native/main.cpp:2190
+#: fltk/native/main.cpp:2225
 msgid "Conversations"
 msgstr "Conversas"
 
-#: fltk/native/main.cpp:2236
+#: fltk/native/main.cpp:2271
 msgid "Calendar days"
 msgstr "Dias do calendário"
 
-#: fltk/native/main.cpp:2246
+#: fltk/native/main.cpp:2281
 msgid "Find Contacts"
 msgstr "Procurar contactos"
 
-#: fltk/native/main.cpp:2251
+#: fltk/native/main.cpp:2286
 msgid "Write to Selected Contact"
 msgstr "Escrever ao contacto selecionado"
 
-#: fltk/native/main.cpp:2262
+#: fltk/native/main.cpp:2300
 msgid "Starting Penguin Mail…"
 msgstr "A iniciar o Penguin Mail…"
 
-#: fltk/native/main.cpp:2264
+#: fltk/native/main.cpp:2302
 msgid "File/New Message"
 msgstr "Ficheiro/Nova mensagem"
 
-#: fltk/native/main.cpp:2266
+#: fltk/native/main.cpp:2304
 msgid "File/Add Account…"
 msgstr "Ficheiro/Adicionar conta…"
 
-#: fltk/native/main.cpp:2274
+#: fltk/native/main.cpp:2312
 msgid "File/Preferences…"
 msgstr "Ficheiro/Preferências…"
 
-#: fltk/native/main.cpp:2276
+#: fltk/native/main.cpp:2314
 msgid "File/Show Window"
 msgstr "Ficheiro/Mostrar janela"
 
-#: fltk/native/main.cpp:2277
+#: fltk/native/main.cpp:2315
 msgid "File/Close Window"
 msgstr "Ficheiro/Fechar janela"
 
-#: fltk/native/main.cpp:2279
+#: fltk/native/main.cpp:2317
 msgid "File/Quit"
 msgstr "Ficheiro/Sair"
 
-#: fltk/native/main.cpp:2285
+#: fltk/native/main.cpp:2323
 msgid "Edit/Search"
 msgstr "Editar/Procurar"
 
-#: fltk/native/main.cpp:2287
+#: fltk/native/main.cpp:2325
 msgid "View/Mail"
 msgstr "Ver/Correio"
 
-#: fltk/native/main.cpp:2292
+#: fltk/native/main.cpp:2330
 msgid "View/Refresh"
 msgstr "Ver/Atualizar"
 
-#: fltk/native/main.cpp:2299
+#: fltk/native/main.cpp:2337
 msgid "View/Load More"
 msgstr "Ver/Carregar mais"
 
-#: fltk/native/main.cpp:2327
+#: fltk/native/main.cpp:2365
 msgid "Help/Keyboard Shortcuts"
 msgstr "Ajuda/Atalhos de teclado"
 
-#: fltk/native/main.cpp:2329
+#: fltk/native/main.cpp:2367
 msgid ""
 "Ctrl+N: New Message\n"
 "Ctrl+R: Reply\n"
@@ -12525,11 +12551,11 @@ msgstr ""
 "Ao escrever: Ctrl+Enter envia, Ctrl+S guarda um rascunho.\n"
 "Os atalhos Super pertencem ao DomeD."
 
-#: fltk/native/main.cpp:2336
+#: fltk/native/main.cpp:2374
 msgid "Help/About Penguin Mail"
 msgstr "Ajuda/Sobre o Penguin Mail"
 
-#: fltk/native/main.cpp:2339
+#: fltk/native/main.cpp:2377
 msgid ""
 "Penguin Mail 1.0.10\n"
 "FLTK edition for DomeD\n"
@@ -12543,7 +12569,7 @@ msgstr ""
 "Serviços de correio originais: c9dev/penguin-mail\n"
 "Licença: GPL-3.0-or-later"
 
-#: fltk/native/main.cpp:2483
+#: fltk/native/main.cpp:2521
 msgid "Invalid calendar date. Use YYYY-MM-DD."
 msgstr "Data do calendário inválida. Use AAAA-MM-DD."
 
@@ -13656,6 +13682,10 @@ msgstr ""
 "Iniciar sessão de novo mantém {name} no servidor em {address}. Para usar "
 "outro servidor ou outro nome de utilizador, adicione-o como uma conta de "
 "calendário própria."
+
+#: sync/src/sign_in.rs:719
+msgid "This account already uses the contacts server at {address}."
+msgstr "Esta conta já usa o servidor de contactos em {address}."
 
 #. The JMAP server publishes no sign-in a browser can run.
 #: sync/src/sign_in/browser.rs:105

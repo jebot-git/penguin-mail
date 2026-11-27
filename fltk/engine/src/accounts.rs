@@ -12,11 +12,12 @@ pub async fn request(e: &Engine, r: &Value) -> Result<Value> {
                 user_name: string(r, "username").into(),
                 password: string(r, "password").into(),
             };
-            let a = sign_in::caldav_signed_in(
+            let a = sign_in::dav_signed_in(
                 &mailrs_sync::services::finding::RealProbe,
                 &e.db,
                 e.connector.secrets.passwords.clone(),
                 new,
+                r["carddav_url"].as_str(),
                 now_millis(),
             )
             .await?;

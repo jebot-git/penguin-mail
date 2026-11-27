@@ -321,8 +321,9 @@ impl Engine {
                 for a in accounts {
                     let id = a.id;
                     let labels = self.db.read(move |c| labels::list_labels(c, id)).await?;
+                    let contacts = self.sync.account(id).is_ok_and(|a| a.services().offers().contacts);
                     items.push(
-                        json!({"account":a,"labels":labels, "connected":self.sync.is_running(id)}),
+                        json!({"account":a,"labels":labels, "connected":self.sync.is_running(id), "contacts":contacts}),
                     );
                 }
                 #[cfg(feature = "misfin")]
@@ -785,10 +786,18 @@ impl Engine {
                 Ok(json!({}))
             }
             "contacts" => {
-                let items = self.db.read(mailrs_store::contacts::suggestions).await?;
-                Ok(
-                    json!({"items":items.iter().map(|c|json!({"name":c.name,"email":c.email,"organization":c.organization,"accounts":c.accounts})).collect::<Vec<_>>()}),
-                )
+                let items = self.db.read(|c| {
+                    let mut items = mailrs_store::contacts::suggestions(c)?.into_iter()
+                        .map(|contact| json!({"name":contact.name,"email":contact.email,"organization":contact.organization,"accounts":contact.accounts}))
+                        .collect::<Vec<_>>();
+                    for contact in mailrs_store::address_book::list(c)? {
+                        if contact.emails.iter().all(|email| email.trim().is_empty()) {
+                            items.push(json!({"name":contact.name,"phone":contact.phone,"organization":contact.organization,"accounts":[contact.account_id]}));
+                        }
+                    }
+                    Ok(items)
+                }).await?;
+                Ok(json!({"items":items}))
             }
             "contact-save" => {
                 let fields = mailrs_gmail::ContactFields {
